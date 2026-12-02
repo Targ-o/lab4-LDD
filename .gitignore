@@ -1,0 +1,5 @@
+build/
+data/
+.vs/
+results/matrix_C*.txt
+__pycache__/
