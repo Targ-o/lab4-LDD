@@ -7,7 +7,6 @@
 #include <string>
 #include <vector>
 using namespace std;
-
 #define CUDA_CHECK(call)                                                  \
     do {                                                                  \
         cudaError_t err_ = (call);                                        \
@@ -16,7 +15,6 @@ using namespace std;
                                 cudaGetErrorString(err_));                \
         }                                                                 \
     } while (0)
-
 vector<vector<double>> readMatrix(const string& filename) {
     ifstream file(filename);
 
@@ -74,14 +72,11 @@ vector<vector<double>> umnozenie(
     CUDA_CHECK(cudaMalloc(&dC, bytes));
     CUDA_CHECK(cudaMemcpy(dA, hA.data(), bytes, cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaMemcpy(dB, hB.data(), bytes, cudaMemcpyHostToDevice));
-
     dim3 block(bx, by);
     dim3 grid((n + bx - 1) / bx, (n + by - 1) / by);
-
     cudaEvent_t e1, e2;
     CUDA_CHECK(cudaEventCreate(&e1));
     CUDA_CHECK(cudaEventCreate(&e2));
-
     CUDA_CHECK(cudaEventRecord(e1));
     matmulKernel<<<grid, block>>>(dA, dB, dC, n);
     CUDA_CHECK(cudaGetLastError());
